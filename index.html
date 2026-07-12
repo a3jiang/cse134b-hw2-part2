@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio site of Alan Jiang, 4th-year UCSD CS  student">
+  <title>Alan Jiang | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body, header, main, footer { border: 1px solid #444; }
+    ucsd-badge { display: inline-block; border: 2px solid #003049; padding: 4px 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alan Jiang</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="experiments.html">experiments</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="intro">
+      <h2>Welcome</h2>
+      <p>Hi, I'm <strong>Alan</strong>, a <em>4th-year computer science</em>
+      student @UCSD who loves building <b>accessible</b> and <i>semantic</i>
+      web experiences.</p>
+      <ucsd-badge></ucsd-badge>
+    </section>
+    <section id="featured">
+      <h2>Featured Project</h2>
+      <article>
+        <picture>
+          <source srcset="project-wide.jpg" media="(min-width: 600px)">
+          <img src="project-narrow.jpg" alt="Screenshot of project dashboard">
+        </picture>
+        <p>A short description of the project and its impact.
+        <a href="projects.html">See all projects</a>.</p>
+      </article>
+    </section>
+    <section id="map">
+      <h2>Find My Campus</h2>
+      <iframe src="https://www.openstreetmap.org/export/embed.html"
+        title="Campus map" width="300" height="200"></iframe>
+    </section>
+  </main>
+  <footer>
+    <p><span>&copy; 2026 Alan Jiang</span></p>
+    <button type="button">Back to top</button>
+    <noscript>Please enable JavaScript for full functionality of
+      interactive demos on this site.</noscript>
+  </footer>
+  <script src="https://example.com/analytics-placeholder.js" defer></script>
+  <hello-console></hello-console>
+  <script>
+    class HelloConsole extends HTMLElement {
+      connectedCallback() { console.log("Hello World!"); }
+    }
+    customElements.define('hello-console', HelloConsole);
+  </script>
+</body>
+</html>
