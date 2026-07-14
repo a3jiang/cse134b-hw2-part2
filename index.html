@@ -4,62 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio site of Alan Jiang, 4th-year UCSD CS  student">
-  <title>Alan Jiang | Portfolio</title>
+  <title><span class="full-name">Alan Jiang</span> | Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    body, header, main, footer { border: 1px solid #444; }
-    ucsd-badge { display: inline-block; border: 2px solid #003049; padding: 4px 8px; font-weight: bold; }
+    body, header, section, main, footer { border: 1px solid #444; }
+    aj-box { width: 200px; height: 200px; display: inline-block; border: 2px solid #ff00c8; padding: 4px 8px; font-weight: bold; }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>Alan Jiang</h1>
+
+  <header id="top">
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
+        <li><a href="fun.html">Fun</a></li>
         <li><a href="experiments.html">experiments</a></li>
       </ul>
     </nav>
   </header>
+
   <main>
-    <section id="intro">
-      <h2>Welcome</h2>
-      <p>Hi, I'm <strong>Alan</strong>, a <em>4th-year computer science</em>
-      student @UCSD who loves building <b>accessible</b> and <i>semantic</i>
-      web experiences.</p>
-      <ucsd-badge></ucsd-badge>
+
+    <section id="hero">
+
+      <header>
+          <picture>
+            <source srcset="alan-jiang.webp" type="image/webp" media="(min-width: 600px)">
+            <img src="alan-jiang.jpg" alt="Headshot image of Alan Jiang">
+          </picture>
+
+          <h1><span class="full-name">Alan Jiang</span></h1>
+          <p>Hey there! I'm <strong><span class="full-name">Alan Jiang</span></strong>, a <em>4th-year Computer Science</em>
+          student @ UCSD who loves building <b>accessible</b> and <i>semantic</i>
+          web experiences.</p>
+      </header>
+
+      <!-- Button, onClick opens the form -->
+      <aj-box id="hero-contact">
+        <button aria-expanded="true" aria-controls="contact-form">Contact Me</button>
+        <form id="contact-form">  
+          <label for="contact-email-input">
+            Enter your email address:
+            <input type="email" id="contact-email-input" name="contact-email-input"/>
+          </label>
+          <label for="contact-message-input">
+            Enter message:
+            <textarea id="contact-message-textarea" name="contact-message-input">Dear Alan, ...</textarea>
+          </label>
+          <button id="contact-submit-button" form="contact-form" type="submit">Submit</button>
+        </form>
+      </aj-box>
+
+      <dialog id="confirm-submit-dialog" open>
+        <p>Are you sure you want to submit this message?</p>
+        <form method="dialog">
+          <button value="cancel">Cancel</button>
+          <button value="confirm">Yes, submit</button>
+        </form>
+      </dialog>
+
     </section>
-    <section id="featured">
+
+    <section id="featured-project">
       <h2>Featured Project</h2>
+
       <article>
         <picture>
           <source srcset="project-wide.jpg" media="(min-width: 600px)">
           <img src="project-narrow.jpg" alt="Screenshot of project dashboard">
         </picture>
-        <p>A short description of the project and its impact.
-        <a href="projects.html">See all projects</a>.</p>
+        <p>A short description of the project and its impact and skills learned.</p>
+        <a href="projects.html">See all projects</a>
       </article>
+
     </section>
-    <section id="map">
-      <h2>Find My Campus</h2>
-      <iframe src="https://www.openstreetmap.org/export/embed.html"
-        title="Campus map" width="300" height="200"></iframe>
-    </section>
+
+
   </main>
+
   <footer>
-    <p><span>&copy; 2026 Alan Jiang</span></p>
-    <button type="button">Back to top</button>
+    <p>&copy; 2026 <span class="full-name">Alan Jiang</span></p>
+    <a href="#top">Back to top</a>
     <noscript>Please enable JavaScript for full functionality of
       interactive demos on this site.</noscript>
   </footer>
+
   <script src="https://example.com/analytics-placeholder.js" defer></script>
+
   <hello-console></hello-console>
+
   <script>
     class HelloConsole extends HTMLElement {
       connectedCallback() { console.log("Hello World!"); }
     }
     customElements.define('hello-console', HelloConsole);
   </script>
+
 </body>
 </html>
